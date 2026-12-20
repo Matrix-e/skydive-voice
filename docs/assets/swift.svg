@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Skydive Voice">
+  <path fill="#1557D3" d="M6 8 54 45Q63 52 71 67C80 64 90 66 96 74L104 76 95 80 102 87C88 82 85 85 74 92Q63 99 45 102L13 116 30 98 5 100Q31 90 44 79C29 68 23 49 6 8Z"/>
+  <circle cx="86" cy="74.5" r="3.25" fill="white"/>
+  <path fill="none" stroke="#FA762A" stroke-linecap="round" stroke-width="6" d="m110 73 11-6m-11 18 11 6"/>
+</svg>

@@ -1,56 +1,69 @@
-# Skydive Voice
+<p align="center">
+  <strong>简体中文</strong>　/　<a href="README.en.md">English</a>
+</p>
 
-让 Windows 用本机中文语音读出 Skydive 屏幕标注。打开后可以切回原来的应用，不需要框选区域。标注逐步展开时，只朗读识别稳定的新增部分。
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/type-dark.png">
+    <img src="docs/assets/type.png" width="354" alt="Skydive Voice">
+  </picture>
+</h1>
 
-**Windows x64 · v0.1.0 公开测试版 · 非官方独立项目**
+<p align="center">
+  <strong>让 Windows 读出 Skydive 的新标注，你可以继续手上的操作。</strong><br>
+  本地识别与朗读　·　无需框选　·　无需 API Key
+</p>
 
-[下载 Windows 便携版](https://github.com/Matrix-e/skydive-voice/releases/download/v0.1.0/SkydiveVoice-v0.1.0-windows-x64.zip) · [版本说明与校验值](https://github.com/Matrix-e/skydive-voice/releases/tag/v0.1.0) · [反馈问题](https://github.com/Matrix-e/skydive-voice/issues)
+<p align="center">
+  <a href="https://github.com/Matrix-e/skydive-voice/releases/download/v0.1.0/SkydiveVoice-v0.1.0-windows-x64.zip"><strong>↓ 下载 Windows x64 便携版</strong></a>　·　<a href="https://github.com/Matrix-e/skydive-voice/releases/tag/v0.1.0">v0.1.0 测试版</a>　·　<a href="https://github.com/Matrix-e/skydive-voice/issues">反馈问题</a>
+</p>
 
-> **首次打开会自动检测，符合条件的标注会通过默认设备出声。** 请先清除敏感标注，在适合播放声音的环境测试。暂停可结束捕获，最小化后仍在运行。
+<p align="center">
+  <img src="docs/assets/example.gif" width="900" alt="模拟标注先显示“先打开设置。”，随后追加“再选择声音。”。第二次只朗读新增的一句，前后共完成两次请求。">
+</p>
 
-![Skydive Voice 模拟界面，当前已定位但尚未提交朗读，示例音色为 Microsoft Yaoyao](docs/window.png)
+**只读新加的那一句。** 图中标注先写着“先打开设置。”，后来多了“再选择声音。”。第二次只读后半句。动图使用自造标注和模拟窗口，时间经过剪辑。[查看静态窗口](docs/window.png)
 
-*界面示例使用模拟数据。可用音色取决于本机安装情况。*
+> [!IMPORTANT]
+> 首次启动会自动检测，符合条件的标注会通过默认音频设备出声。请先清除敏感标注。最小化后仍会检测，暂停或停止才会结束捕获。Windows 可能持续显示黄色边框。
 
-## 开始使用
+## 第一次使用
 
-1. 准备 Windows 10 2004 或更高版本、.NET Framework 4.8、Windows 中文 OCR 和至少一种中文系统语音。需要支持 Windows 窗口捕获与 Direct3D 11。
-2. 从上方版本页下载名称含 **windows-x64** 的压缩包。解压到有写入权限的独立目录，双击 `SkydiveVoice.exe`。程序未做代码签名，建议先核对 SHA-256，或自行从源码构建。请保留系统安全提示。
-3. 选择本地音色，点击**试听**。试听只读内置短句，期间暂停标注检测。语速范围为 −10 到 +10，0 为标准语速。
-4. 在支持的 Skydive 客户端创建一条无敏感内容的短标注，保持可见数秒。查看“本次朗读统计”里的请求和引擎完成次数。
+需要 Windows 10 2004 或更高版本的 x64 系统、.NET Framework 4.8、Direct3D 11、Windows 窗口捕获、中文 OCR 和至少一种本地中文语音。**仅支持能提供独立标注图层的特定 Skydive 客户端**，其他版本可能一直保持静默。
 
-| 操作 | 效果 |
+1. 在[发布页](https://github.com/Matrix-e/skydive-voice/releases/tag/v0.1.0)下载 **SkydiveVoice-v0.1.0-windows-x64.zip**。程序未签名，请保留系统安全提示。可对照 [SHA-256](https://github.com/Matrix-e/skydive-voice/releases/download/v0.1.0/SHA256SUMS.txt) 核对文件，或从源码构建。
+2. 完整解压到可写的独立目录，双击 `SkydiveVoice.exe`。在「本地音色」里选择声音，点「试听」。试听期间暂停检测，只播放内置短句。语速从 −10 到 +10，0 为标准语速。
+3. 在 Skydive 中创建一条不含敏感信息的白底短标注，保持几秒。看到「已定位标注区域」后，观察「请求」和「引擎完成」是否增加。
+
+| 操作 | 结果 |
 | --- | --- |
-| F8 或暂停、恢复按钮 | 暂停检测和朗读，保留已读记录。恢复时重新计数 |
-| Esc 或停止按钮 | 结束检测和朗读，清空去重记录。下次启用重新判断当前标注 |
-| 最小化 | 收到系统托盘，继续检测。双击托盘图标返回 |
-| 关闭窗口 | 退出程序。下次打开沿用已保存的模式、音色和语速 |
+| 按 `F8` 或点暂停、恢复 | 暂停时中断播放，保留已读记录。恢复后重新计数 |
+| 按 `Esc` 或点停止 | 停止检测并清空已读记录。下次启用会重新判断当前标注 |
+| 最小化 | 继续在托盘运行，双击托盘图标返回 |
+| 关闭窗口 | 退出程序。下次启动沿用保存的模式、音色和语速 |
 
-快捷键仅在主窗口有焦点时生效。设置保存在同目录的 `SkydiveVoice.settings`。升级时退出旧版，保留设置文件。
+快捷键仅在主窗口有焦点时生效。升级前退出旧版，保留同目录下的 `SkydiveVoice.settings` 即可。
 
-## 兼容性和隐私
+## 如果没有听到声音
 
-- 只支持使用特定独立标注窗口的客户端。当前校验包族 `OpenAI.Codex_2p2nqsd0c76g0` 和窗口类 `OpenAI.Skydive.Overlay`，还会检查窗口样式、可见性、保护状态、布局和遮挡。其他版本可能始终静默。
-- 检查顶层窗口的身份与几何信息，仅通过 Windows 窗口捕获访问校验通过的独立图层。只将可分离的单个标注区域送入 OCR。没有整屏截图或聊天正文回退路径。不会绕过系统捕获提示，监控期间显示器可能持续出现黄框。
-- 默认使用 Windows 本地 OCR 和语音，程序不接入 Skydive API，不使用麦克风，不上传或保存标注正文、图像、录音。语音会被附近的人听到。
-- 双屏下只有一个图层含可分离的标注、其他图层明确为空时才可能朗读。多个候选、遮挡或来源不明确时保持静默。相同文字跨屏重建可能重新朗读。
-- 这是早期版本。小字、标点、快速擦除和反复变化的图层可能导致漏读、错读、取消或重复。新版双屏间歇恢复仍需更多实机验证。安装包不含 Kokoro 权重、音色或推理环境，实验适配器尚未通过真实合成验收。
-
-## 没有听到声音？
-
-| 窗口显示 | 如何判断 |
+| 窗口状态 | 可以怎么做 |
 | --- | --- |
-| 等待标注文字 | 已连接的图层为空。试着只保留一条清晰、短小的白底标注 |
-| 来源未确认、图层布局未确认 | 查看下方原因和复查轮次。程序会自动复查，无需反复启停 |
-| 标注不可见、发现多个候选 | 移开遮挡，检查另一块屏幕是否仍有标注 |
-| 已定位标注区域，请求为 0 | 尚未提交朗读。文字可能还不稳定，或没有新增内容 |
-| 引擎完成增加，听不到声音 | 用试听检查默认输出设备和程序音量。引擎完成不保证扬声器实际发声 |
+| 等待标注文字 | 当前图层为空。先在一块显示器上保留一条清晰的短标注 |
+| 来源未确认、图层布局未确认 | 看原因和复查轮次。程序会自动复查。若一直未通过，可能不兼容当前客户端 |
+| 标注不可见、发现多个候选 | 移开遮挡，确认另一块屏幕没有标注 |
+| 已定位标注区域，但请求为 0 | 已找到区域，还没有提交朗读。等待文字稳定，或追加一小句 |
+| 引擎完成增加，听不到声音 | 使用「试听」检查默认输出设备和应用音量。引擎完成只表示调用成功返回 |
 
-反馈时请提供系统版本、显示器数量和缩放、状态文字、四项计数和复现步骤。请用自造短句复现，不要上传私人聊天、完整桌面、设置文件或录音。
+## 隐私与兼容性
 
-## 从源码构建
+- 程序检查顶层窗口的身份和几何信息，仅捕获通过验证的独立标注窗口。只把可分离的单个标注区域送入 OCR。不会改为截取整个桌面或读取聊天正文。
+- 使用 Windows 本机 OCR 和语音。程序不接入 Skydive API，不使用麦克风，不上传或保存标注正文、图像或录音。播放出来的内容可能被附近的人听到。
+- 当前校验包族 `OpenAI.Codex_2p2nqsd0c76g0`、窗口类 `OpenAI.Skydive.Overlay`、样式、可见性、保护状态、布局和遮挡。双屏时只有一个图层含可分离标注、其他图层明确为空，才可能朗读。换屏重建可能再次读出相同内容。
+- 小字、标点、快速擦除或图层反复变化可能导致错读、取消、漏读或重复。双屏间歇恢复仍待更多实机验证。便携版不含 Kokoro 模型、音色或推理环境，实验适配器尚未通过真实合成验收。
 
-在 Windows x64 的 PowerShell 中，从仓库根目录执行以下命令。使用系统自带的 .NET Framework C# 编译器、WinMetadata 和 System.Speech，无需 NuGet 还原。构建前请关闭同目录中正在运行的程序。
+## 构建与反馈
+
+在 Windows x64 的 PowerShell 中打开源码目录。使用系统自带的 C# 编译器、WinMetadata 和 System.Speech，无需 NuGet 还原。构建前请退出同目录的程序。
 
 ```powershell
 .\build.cmd
@@ -59,12 +72,12 @@
 .\test.cmd --restart
 ```
 
-产物是根目录的 `SkydiveVoice.exe`。只检查编译可用 `.\build.cmd check`。上面三组测试使用模拟来源和临时设置。开发细节及其他测试见[开发说明](docs/development.md)。
+产物是根目录的 `SkydiveVoice.exe`。只检查编译可用 `.\build.cmd check`。上面三组测试使用模拟来源和临时设置。详见[开发说明](docs/development.md)。
 
-## English
+[提交问题](https://github.com/Matrix-e/skydive-voice/issues)时，请附上系统版本、屏幕数量与缩放、状态、四项计数和复现步骤。请用自造短句，避免上传完整桌面、私人对话、录音或设置文件。
 
-Skydive Voice is an independent Windows utility that reads newly recognized Chinese text from a verified Skydive annotation window. It uses local Windows OCR and speech. It starts monitoring on first launch and may speak aloud. F8 pauses or resumes while the window has focus. Esc stops and clears the reading history. Capture borders may remain visible while monitoring. Only specific overlay builds are supported.
+---
 
-## 许可证
+[MIT 许可证](LICENSE)　·　[更新记录](CHANGELOG.md)　·　[Logo 源文件](docs/assets/swift.svg)
 
-Copyright © 2026 Matrix-e and contributors. 本项目按 [MIT 许可证](LICENSE)（`MIT`）发布，不提供担保。项目与 OpenAI、Microsoft 没有官方隶属关系。
+独立非官方项目，与 OpenAI、Microsoft 无隶属关系。Copyright © 2026 Matrix-e and contributors.
